@@ -1,0 +1,37 @@
+# docker-compose.yml: ek command se Postgres aur Redis chalu.
+# `#` se YAML me comment shuru hota hai. YAML me indentation (2 space) hi structure hai, tab mat use karna.
+services:                      # services: = containers ki list
+  postgres:                    # service ka naam (hostname bhi yahi banta hai docker network me)
+    image: pgvector/pgvector:pg16   # Postgres 16 + pgvector extension pehle se installed
+    container_name: tutorhub-postgres
+    environment:               # container ke andar ke env variables
+      POSTGRES_USER: tutorhub
+      POSTGRES_PASSWORD: tutorhub_dev_pw   # sirf local dev ke liye. Production me secret manager
+      POSTGRES_DB: tutorhub
+    ports:
+      - "5544:5432"            # "laptop ka port:container ka port"
+    volumes:
+      - pgdata:/var/lib/postgresql/data              # named volume: container hatane par bhi data bacha rahe
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro   # is folder ki .sql files pehli baar start pe chalti hain (:ro = read only)
+    healthcheck:               # docker ko batata hai ki DB sach me taiyar hai ya nahi
+      test: ["CMD-SHELL", "pg_isready -U tutorhub -d tutorhub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine      # alpine = chhota linux, image halki
+    container_name: tutorhub-redis
+    ports:
+      - "6378:6378"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:                       # named volumes ki list (upar jin naamo se use kiya)
+  pgdata:
+  redisdata:
