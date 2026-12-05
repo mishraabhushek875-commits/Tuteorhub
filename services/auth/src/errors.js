@@ -23,3 +23,7 @@ export class ForbiddenError extends AppError {
 export class ConflictError extends AppError {
   constructor(message = "Conflict") { super(409, message, "CONFLICT"); }         // duplicate
 }
+// 404: record mila hi nahi (ya dusre center ka hai, jo hamare liye "mila hi nahi" hai).
+export class NotFoundError extends AppError {
+  constructor(message = "Not found") { super(404, message, "NOT_FOUND"); }
+}
