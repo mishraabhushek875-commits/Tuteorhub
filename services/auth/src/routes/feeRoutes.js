@@ -6,7 +6,7 @@ import { validate } from "../middleware/validate.js";
 import { authorize } from "../middleware/authorize.js";
 import { asyncHandler } from "../middleware/errorHandler.js";
 import { BadRequestError } from "../errors.js";
-import { dateField, uuidField } from "../schemas.js";
+import { dateField, uuidField } from "../services/schemas.js";
 
 const createFeeSchema = z.object({
   studentId: uuidField,

@@ -5,7 +5,7 @@ import { batchService } from "../services/batchService.js";
 import { validate } from "../middleware/validate.js";
 import { authorize } from "../middleware/authorize.js";
 import { asyncHandler } from "../middleware/errorHandler.js";
-import { nameField, paginationQuery, uuidField } from "../schemas.js";
+import { nameField, paginationQuery, uuidField } from "../services/schemas.js";
 
 const createBatchSchema = z.object({
   name: nameField,

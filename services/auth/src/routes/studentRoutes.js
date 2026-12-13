@@ -5,7 +5,7 @@ import { studentService } from "../services/studentService.js";
 import { validate } from "../middleware/validate.js";
 import { authorize } from "../middleware/authorize.js";
 import { asyncHandler } from "../middleware/errorHandler.js";
-import { paginationQuery, uuidField } from "../schemas.js";
+import { paginationQuery, uuidField, dateField } from "../services/schemas.js";
 import { feeService } from "../services/feeService.js";
 
 // studentRoutes.js ke upar imports me:

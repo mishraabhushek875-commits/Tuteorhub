@@ -5,7 +5,7 @@ import { attendanceService } from "../services/attendanceService.js";
 import { validate } from "../middleware/validate.js";
 import { authorize } from "../middleware/authorize.js";
 import { asyncHandler } from "../middleware/errorHandler.js";
-import { dateField, uuidField } from "../schemas.js";
+import { dateField, uuidField } from "../services/schemas.js";
 
 const markSchema = z.object({
   date: dateField,

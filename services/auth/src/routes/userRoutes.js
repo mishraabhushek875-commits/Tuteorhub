@@ -6,7 +6,7 @@ import { validate } from "../middleware/validate.js";
 import { authenticate } from "../middleware/authenticate.js";
 import { authorize } from "../middleware/authorize.js";
 import { asyncHandler } from "../middleware/errorHandler.js";
-import { emailField, passwordField, nameField } from "../schemas.js";
+import { emailField, passwordField, nameField } from "../services/schemas.js";
 
 const createUserSchema = z.object({
   role: z.enum(["teacher", "student", "parent"]),
